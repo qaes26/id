@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرة قلبي سيدرا</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glow-color: rgba(255, 77, 109, 0.8);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية متحركة ساحرة */
+            background: linear-gradient(-45deg, #1a0b1c, #4a0e2e, #a01a58, #ff4d6d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+            perspective: 1000px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* زجاج احترافي */
+        .glass-premium {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* نصوص مضيئة */
+        .glow-text {
+            text-shadow: 0 0 15px var(--glow-color), 0 0 30px var(--glow-color);
+        }
+
+        .title-font {
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* الجزيئات المتطايرة (قلوب ونجوم) */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-20vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* تأثير نبض ناعم */
+        .heart-beat {
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); text-shadow: 0 0 20px #ff2a5f; }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.2); text-shadow: 0 0 20px #ff2a5f; }
+        }
+
+        /* أزرار التبديل */
+        .tab-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.4s ease;
+        }
+        .tab-btn:hover::before { left: 100%; }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            color: white;
+            border-color: transparent;
+        }
+        .tab-inactive {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* دخول الغزل */
+        .quote-enter {
+            animation: quoteFade 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes quoteFade {
+            from { opacity: 0; transform: translateY(20px) scale(0.95) translateZ(30px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0) scale(1) translateZ(30px); filter: blur(0); }
+        }
+
+        .content-layer {
+            transform: translateZ(40px); /* يبرز المحتوى خارج الزجاج */
+        }
+
+        /* أرقام المؤقت المضيئة */
+        .timer-box {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.2);
+        }
+        .timer-number {
+            background: linear-gradient(to bottom, #ffffff, #ffb3c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.5));
+        }
+
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+
+    <!-- حاوية الجزيئات السحرية -->
+    <div id="particles-container" class="fixed inset-0 overflow-hidden pointer-events-none"></div>
+
+    <div class="relative z-10 w-full max-w-xl mx-auto flex flex-col items-center">
+        
+        <!-- العنوان الرئيسي -->
+        <div class="text-center mb-10 mt-6 relative z-20">
+            <h1 class="text-6xl md:text-7xl font-black mb-3 title-font tracking-wider">
+                سيدرا <span class="heart-beat text-rose-400">❤️</span>
+            </h1>
+            <div class="h-1 w-24 bg-gradient-to-r from-transparent via-rose-400 to-transparent mx-auto rounded-full mb-3 opacity-70"></div>
+            <p class="text-xl md:text-2xl font-semibold opacity-90 text-rose-100 glow-text">يا أجمل أقداري، وكل أشيائي</p>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="flex space-x-4 space-x-reverse mb-8 w-full justify-center z-20">
+            <button onclick="switchTab('love')" id="btn-love" class="tab-btn tab-active px-8 py-3 rounded-full font-bold text-lg backdrop-blur-sm">
+                نبضات الحُب
+            </button>
+            <button onclick="switchTab('timer')" id="btn-timer" class="tab-btn tab-inactive px-8 py-3 rounded-full font-bold text-lg backdrop-blur-sm hover:bg-white/20">
+                عُمرنا معاً
+            </button>
+        </div>
+
+        <!-- البطاقة الزجاجية الرئيسية (تدعم تأثير 3D) -->
+        <div id="main-card" class="glass-premium w-full rounded-[2.5rem] p-8 md:p-10 text-center min-h-[400px] flex flex-col justify-center relative">
+            
+            <!-- قسم رسائل الغزل -->
+            <div id="love-section" class="w-full content-layer">
+                <div class="absolute top-4 right-6 text-6xl text-rose-300 opacity-30 font-serif">❝</div>
+                
+                <div class="min-h-[160px] flex items-center justify-center my-6">
+                    <p id="quote-text" class="text-2xl md:text-4xl font-bold leading-tight md:leading-snug text-white drop-shadow-lg quote-enter">
+                        دعي قلبي يتحدث إليكِ... اضغطي على الزر بالأسفل. ✨
+                    </p>
+                </div>
+                
+                <div class="absolute bottom-24 left-6 text-6xl text-rose-300 opacity-30 font-serif">❞</div>
+                
+                <button onclick="generateQuote()" class="mt-4 bg-white/10 hover:bg-white/20 border border-white/40 text-white px-10 py-4 rounded-full font-extrabold text-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,77,109,0.6)] transform transition-all duration-300 hover:-translate-y-1 active:scale-95 group">
+                    <span class="mr-2 group-hover:animate-pulse">✨</span> أسمعيني المزيد <span class="ml-2 group-hover:animate-pulse">✨</span>
+                </button>
+            </div>
+
+            <!-- قسم مؤقت الحب -->
+            <div id="timer-section" class="w-full content-layer hidden">
+                <div class="inline-block px-6 py-2 bg-white/10 rounded-full border border-white/20 mb-6">
+                    <h2 class="text-xl md:text-2xl font-bold text-rose-100 tracking-wide">ابتدأ عُمري الحقيقي في</h2>
+                    <p class="text-rose-300 font-black text-xl mt-1 glow-text">14 مارس 2026</p>
+                </div>
+                
+                <div class="grid grid-cols-4 gap-3 md:gap-5 mb-8">
+                    <div class="timer-box rounded-3xl p-4 flex flex-col items-center justify-center transform transition hover:scale-105">
+                        <div id="days" class="timer-number text-4xl md:text-6xl font-black">0</div>
+                        <div class="text-sm md:text-base font-bold text-rose-200 mt-2 tracking-wider">أيام</div>
+                    </div>
+                    <div class="timer-box rounded-3xl p-4 flex flex-col items-center justify-center transform transition hover:scale-105">
+                        <div id="hours" class="timer-number text-4xl md:text-6xl font-black">0</div>
+                        <div class="text-sm md:text-base font-bold text-rose-200 mt-2 tracking-wider">ساعات</div>
+                    </div>
+                    <div class="timer-box rounded-3xl p-4 flex flex-col items-center justify-center transform transition hover:scale-105">
+                        <div id="minutes" class="timer-number text-4xl md:text-6xl font-black">0</div>
+                        <div class="text-sm md:text-base font-bold text-rose-200 mt-2 tracking-wider">دقائق</div>
+                    </div>
+                    <div class="timer-box rounded-3xl p-4 flex flex-col items-center justify-center transform transition hover:scale-105">
+                        <div id="seconds" class="timer-number text-4xl md:text-6xl font-black">0</div>
+                        <div class="text-sm md:text-base font-bold text-rose-200 mt-2 tracking-wider">ثواني</div>
+                    </div>
+                </div>
+                
+                <p class="text-xl font-medium text-white/90 italic drop-shadow-md">"وكل ثانية معكِ، هي حياةٌ كاملة بحد ذاتها" 💖</p>
+            </div>
+
+        </div>
+
+        <!-- التوقيع (إعداد قيس جازي) -->
+        <div class="mt-12 text-center relative z-20">
+            <div class="inline-flex items-center justify-center px-8 py-3 bg-black/30 backdrop-blur-md border border-white/10 rounded-full shadow-2xl">
+                <span class="text-white/70 text-sm font-medium ml-2">صُنِعَ بكُلِ حُب، من إعداد</span>
+                <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-300 to-pink-500 text-lg tracking-wide drop-shadow-[0_0_10px_rgba(255,77,109,0.8)]">قيس جازي</span>
+                <span class="mr-2 text-rose-400 animate-pulse">❤️</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. قائمة الغزل ---
+        const quotes = [
+            "سيدرا، يا أجمل أقداري وأحلى صدفة في حياتي.",
+            "عيناكِ يا سيدرا بحرٌ أضيع فيه كل يوم بإرادتي.",
+            "ابتسامتكِ هي النور الذي يضيء عتمة أيامي.",
+            "أنتِ لستِ حبيبتي فقط، بل أنتِ نبض قلبي.",
+            "كل ثانية تمر وأنا معكِ، تُعادل عمراً من السعادة.",
+            "يا سيدرا، أحبكِ بحجم السماء، وبعدد نجومها.",
+            "في قلبكِ وجدتُ وطني، وفي عينيكِ وجدتُ سلامي.",
+            "أنتِ القصيدة التي عجز الشعراء عن كتابتها.",
+            "لو كان للحب شكل، لكان وجهكِ يا سيدرا.",
+            "صوتكِ هو الأغنية المفضلة لقلبي.",
+            "سيدرا.. اسمكِ وحده يكفي ليجعل قلبي يبتسم.",
+            "أحبكِ لأنكِ أنتِ، بكل تفاصيلكِ التي تأسرني.",
+            "أنتِ النجمة الوحيدة التي تلمع في سماء قلبي.",
+            "معكِ يا سيدرا، عرفت أن الحب دعاء، وأنتِ استجابته.",
+            "كلما نظرت إليكِ، أدركت كم أنا محظوظ بكِ.",
+            "أنتِ الوردة التي أزهرت في بستان عمري.",
+            "يا سيدة النساء في عيني، ويا ملكة قلبي.",
+            "سيدرا، وجودكِ بجانبي هو كل ما أتمناه من هذه الدنيا.",
+            "أحبكِ اليوم، وغداً، وإلى الأبد.",
+            "أنتِ العوض الجميل الذي أهداني إياه القدر.",
+            "عيناكِ موطني، وابتسامتكِ نجاتي.",
+            "لو أن الحب كلمات تكتب، لانتهت أقلامي، لكن الحب أرواح توهب.",
+            "يا أجمل من سكن الروح واستوطن القلب.",
+            "سيدرا، أنتِ الجزء الأجمل في كل يوم من أيامي.",
+            "حبي لكِ يزداد مع كل رمشة عين وكل خفقة قلب.",
+            "أنتِ السعادة التي أبحث عنها في كل الوجوه.",
+            "يا قطعة من الجنة، تمشي على الأرض.",
+            "في ضحكتكِ يا سيدرا، أرى كل أفراح العالم.",
+            "أحبكِ لأنكِ النور الذي محا كل ظلام في حياتي.",
+            "أنتِ لستِ نصفاً آخر، أنتِ كلي وكل ما أملك.",
+            "سيدرا، أنتِ الرواية التي لا أريد لها أن تنتهي.",
+            "أحبكِ فوق حب المحبين حباً.",
+            "يا من جعلتِ لحياتي لوناً وطعماً ومعنى.",
+            "أنتِ الأمنية التي دعوت الله بها سراً، فاستجاب لي جهراً.",
+            "سيدرا، كأنكِ خُلقتِ من ماء الورد وعطر الياسمين.",
+            "أغار عليكِ من كل عين تنظر إليكِ ولا تدرك جمالكِ.",
+            "أنتِ الملاذ الآمن لقلبي المتعب.",
+            "أحبكِ، كلمة صغيرة جداً أمام ما أحمله لكِ في صدري.",
+            "سيدرا، يا من تتربعين على عرش قلبي دون منازع.",
+            "كلما زاد حبنا، زادت الحياة جمالاً في عيني.",
+            "أنتِ الحلم الذي أصبح واقعاً أعيشه كل لحظة.",
+            "في عينيكِ يا سيدرا، أرى مستقبلي وكل أحلامي.",
+            "أنتِ الدفء في ليالي الشتاء الباردة.",
+            "يا أجمل تفاصيل عمري وأروعها.",
+            "سيدرا، مجرد التفكير بكِ يجعلني أبتسم بلا وعي.",
+            "أحبكِ بكل اللغات، وبكل الكلمات، وبكل النبضات.",
+            "أنتِ الشمس التي تشرق في قلبي ولا تغيب.",
+            "يا من سحرتِني بعطفكِ وحنانكِ ورقتكِ.",
+            "سيدرا، أنتِ الفرحة التي تخفق في صدري.",
+            "أنتِ لي، وأنا لكِ، ونحن معاً أجمل حكاية.",
+            "يا قمر ليلي، ويا شمس نهاري.",
+            "سيدرا، معكِ فقط، أشعر أنني أمتلك العالم بأسره."
+        ];
+
+        let lastIndex = -1;
+
+        function generateQuote() {
+            const quoteElement = document.getElementById('quote-text');
+            
+            // إزالة الحركة الحالية
+            quoteElement.style.animation = 'none';
+            quoteElement.offsetHeight; // Trigger reflow
+            
+            // اختيار اقتباس مختلف عن السابق
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (randomIndex === lastIndex && quotes.length > 1);
+            
+            lastIndex = randomIndex;
+            
+            // تغيير النص وإضافة الحركة الجديدة
+            setTimeout(() => {
+                quoteElement.innerText = quotes[randomIndex];
+                quoteElement.style.animation = 'quoteFade 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards';
+            }, 50);
+        }
+
+        // --- 2. التبديل بين الشاشات ---
+        function switchTab(tabName) {
+            const loveSection = document.getElementById('love-section');
+            const timerSection = document.getElementById('timer-section');
+            const btnLove = document.getElementById('btn-love');
+            const btnTimer = document.getElementById('btn-timer');
+
+            const activeClass = "tab-btn tab-active px-8 py-3 rounded-full font-bold text-lg backdrop-blur-sm";
+            const inactiveClass = "tab-btn tab-inactive px-8 py-3 rounded-full font-bold text-lg backdrop-blur-sm hover:bg-white/20";
+
+            if (tabName === 'love') {
+                loveSection.classList.remove('hidden');
+                timerSection.classList.add('hidden');
+                btnLove.className = activeClass;
+                btnTimer.className = inactiveClass;
+                generateQuote(); // إظهار اقتباس جديد عند العودة
+            } else {
+                loveSection.classList.add('hidden');
+                timerSection.classList.remove('hidden');
+                btnTimer.className = activeClass;
+                btnLove.className = inactiveClass;
+            }
+        }
+
+        // --- 3. مؤقت الحب ---
+        const startDate = new Date('2026-03-14T00:00:00');
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            if (diff < 0) {
+                document.getElementById('days').innerText = '0';
+                document.getElementById('hours').innerText = '0';
+                document.getElementById('minutes').innerText = '0';
+                document.getElementById('seconds').innerText = '0';
+                return;
+            }
+
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = Math.floor((diff / 1000 / 60) % 60).toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60).toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- 4. تأثيرات بصرية متقدمة (جزيئات و 3D) ---
+        
+        // الجزيئات السحرية
+        const symbols = ['❤️', '💖', '✨', '🌸', '💕'];
+        const container = document.getElementById('particles-container');
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            p.className = 'particle';
+            
+            const size = Math.random() * 1.5 + 0.5;
+            p.style.fontSize = `${size}rem`;
+            p.style.left = `${Math.random() * 100}vw`;
+            
+            const duration = Math.random() * 5 + 5;
+            p.style.animationDuration = `${duration}s`;
+            
+            // إضافة ضبابية لبعض الجزيئات لتبدو بعيدة
+            if(Math.random() > 0.5) p.style.filter = 'blur(2px) drop-shadow(0 0 5px rgba(255,255,255,0.5))';
+            else p.style.filter = 'drop-shadow(0 0 8px rgba(255,100,150,0.8))';
+
+            container.appendChild(p);
+
+            setTimeout(() => {
+                p.remove();
+            }, duration * 1000);
+        }
+
+        // إنشاء جزيئات بشكل مستمر
+        setInterval(createParticle, 300);
+        for(let i=0; i<15; i++) { setTimeout(createParticle, Math.random() * 3000); }
+
+        // تأثير ميلان البطاقة 3D (يعمل على الشاشات الكبيرة)
+        const card = document.getElementById('main-card');
+        
+        document.addEventListener('mousemove', (e) => {
+            // تفعيل التأثير فقط إذا كان العرض يسمح (ليس موبايل)
+            if (window.innerWidth < 768) return;
+            
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // إعادة البطاقة لوضعها عند خروج الماوس
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        // تشغيل أول اقتباس
+        setTimeout(generateQuote, 300);
+
+    </script>
+</body>
+</html>
+
+q
